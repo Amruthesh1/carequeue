@@ -24,7 +24,7 @@ def _load_secrets():
 _mysql = _load_secrets()
 
 HOST = _mysql.get("host", "localhost")
-PORT = _mysql.get("port", 3306)
+PORT = int(_mysql.get("port", 3306))       # int() so "3306" typed as text also works
 USER = _mysql.get("user", "root")
-PASSWORD = _mysql.get("password", "nothing@4")
+PASSWORD = _mysql.get("password", "")      # never type a real password here
 DATABASE = _mysql.get("database", "hospital_queue_db")
